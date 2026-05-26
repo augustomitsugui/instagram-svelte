@@ -1,15 +1,38 @@
 <script lang="ts">
-  import TaskForm from './lib/components/TaskForm.svelte';
-  import TaskTable from './lib/components/TaskTable.svelte';
+  import Sidebar from "./lib/components/Sidebar.svelte";
+  import Feed from "./lib/components/Feed.svelte";
+  import Stories from "./lib/components/Stories.svelte";
 </script>
 
-<main class="min-h-screen bg-stone-50 p-8">
-  <div class="max-w-4xl mx-auto">
-    <header class="mb-8">
-      <h1 class="text-3xl font-bold text-stone-800">Gerenciador de Atividades</h1>
-    </header>
+<main class="min-h-screen bg-stone-50">
+  <Sidebar />
 
-    <TaskForm />
-    <TaskTable />
+  <div class="page">
+    <div class="divider" aria-hidden="true"></div>
+    <div class="content">
+      <Stories />
+      <Feed />
+    </div>
   </div>
 </main>
+
+<style>
+  /* vertical divider between fixed sidebar and content */
+  .divider {
+    position: fixed;
+    left: 300px;
+    top: 0;
+    width: 1px;
+    height: 100vh;
+    background: #e6e6e6;
+    z-index: 6;
+  }
+
+  .page {
+    margin-left: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+</style>
